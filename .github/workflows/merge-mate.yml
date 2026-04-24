@@ -1,0 +1,29 @@
+name: Merge Mate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: 'Pull request number'
+        required: true
+      action:
+        description: 'Action to perform (apply or undo)'
+        required: true
+        default: 'apply'
+      trigger-mode:
+        description: 'How the workflow was triggered'
+        required: false
+        default: 'viewer'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge Mate Review
+        uses: gitkraken/merge-mate-action/review@v1
